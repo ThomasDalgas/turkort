@@ -1,4 +1,4 @@
-const version = 'turkort-4';
+const version = 'turkort-5';
 const home = self.registration.scope;
 const files = [home, home+'map.js', home+'progress.js'];
 self.addEventListener('install', e => e.waitUntil((async () => {

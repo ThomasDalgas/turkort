@@ -34,7 +34,7 @@ function walkMeter(xs, ys, saved = {}) {
       const at=s.start+t;
       // Prefer nearby legs at crossings, then the forward leg on retraced paths.
       const delta=along===null ? 0 : at-along;
-      const score=distance+(along===null && at>50 ? 6 : 0)+Math.min(35,0.12*Math.abs(delta))+(delta < -4 ? 4 : 0);
+      const score=distance+(along===null && at>50 ? 6 : 0)+Math.min(35,0.12*Math.abs(delta))+(delta < -0.5 ? 4 : 0);
       if (score<best) { best=score; matched=at; }
     }
     if (nearest>50+accuracy) {
