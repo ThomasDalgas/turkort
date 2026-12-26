@@ -66,7 +66,30 @@ async function start() {
     $('#zoom').textContent=zoom===1?'Zoom ind':'Hele turen';
     view();
   };
+  const key='walk:'+encoded.slice(-24);
+  let saved;
+  try { saved=JSON.parse(sessionStorage.getItem(key))||{}; } catch { saved={}; }
+  let meter=walkMeter(xs,ys,saved);
+  function distance(m) {
+    return m<1000 ? Math.round(m)+' m' : (m/1000).toFixed(2).replace('.',',')+' km';
+  }
+  function display({walked=0,along=null,outside=false,nearest=0}) {
+    $('#walked').textContent=distance(walked);
+    $('#left').textContent=along===null?'–':distance(meter.length-along);
+    $('progress').value=along===null?0:along/meter.length;
+    const warning=$('#warning');
+    warning.hidden=!outside;
+    if(outside) warning.textContent='Du er ca. '+distance(nearest)+' fra ruten. Tjek den gule linje.';
+    try { sessionStorage.setItem(key,JSON.stringify({walked,along})); } catch {}
+  }
+  display(saved);
+  $('#reset').onclick=()=>{
+    if(!confirm('Vil du nulstille den målte distance?')) return;
+    meter=walkMeter(xs,ys);
+    display({});
+  };
   function hide() {
+    $('#warning').hidden=true;
     position=null;
     dot.setAttribute('visibility','hidden');
     view();
@@ -74,12 +97,15 @@ async function start() {
   function stop() {
     if(watch!==null) navigator.geolocation.clearWatch(watch);
     watch=null;
+    meter.pause();
     button.textContent='Vis min position';
     hide();
     fix.textContent='GPS er slået fra.';
   }
-  function update({coords}) {
+  function update({coords,timestamp}) {
     if(watch===null) return;
+    const sample=meter.sample(coords.longitude*63100,coords.latitude*111320,coords.accuracy,timestamp);
+    if(sample) display(sample);
     const [x,y]=project([coords.latitude,coords.longitude]);
     if(Math.min(x,y)<0 || Math.max(x,y)>400) {
       hide();
@@ -91,6 +117,7 @@ async function start() {
     dot.setAttribute('visibility','visible');
     $('#radius').setAttribute('r',coords.accuracy*scale);
     fix.textContent='Blå prik · nøjagtighed ca. '+Math.round(coords.accuracy)+' m';
+    if(coords.accuracy>30) fix.textContent='Usikker GPS · afstandsmåling sat på pause';
     view();
   }
   button.onclick=()=>{

@@ -1,9 +1,9 @@
-const version = 'turkort-1';
+const version = 'turkort-2';
 const home = self.registration.scope;
-const files = [home, home+'map.js'];
+const files = [home, home+'map.js', home+'progress.js'];
 self.addEventListener('install', e => e.waitUntil((async () => {
   const cache = await caches.open(version);
-  await cache.addAll(files);
+  await cache.addAll(files.map(url=>new Request(url,{cache:'reload'})));
   await self.skipWaiting();
 })()));
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
