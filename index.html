@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="da">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; worker-src 'self'; connect-src 'self'; base-uri 'none'">
+<title>Mit turkort</title>
+<style>
+body{background:#091e2c;color:#edfaff;font:16px/1.45 system-ui;max-width:580px;margin:auto;padding:16px}
+h1{font-size:23px;margin:6px 0}svg{display:block;width:100%;max-height:58vh;background:#153e5b;border-radius:16px}
+small,#fix{color:#9fe3dd}button,a{display:inline-block;background:#204255;color:white;border:0;border-radius:12px;padding:10px 13px;font:inherit;margin:5px 0;text-decoration:none}
+#gps{background:#91edd5;color:#092332;font-weight:650}p{margin:8px 0}li{margin-bottom:10px}
+</style>
+<small id="state">Henter kort …</small>
+<h1 id="title">Mit turkort</h1>
+<main hidden>
+<p id="info"></p>
+<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-label="Rutekort med nord opad">
+<polygon id="land" fill="#204b45" stroke="#80bbc1"/>
+<g id="roads" fill="none" stroke="#74948a" stroke-width="1.1"></g>
+<polyline id="track" fill="none" stroke="#ffcc75" stroke-linejoin="round" stroke-width="3"/>
+<g id="markers"></g>
+<g id="here" visibility="hidden"><circle id="radius" fill="#63baff" opacity=".23"/><circle id="pin" fill="#077bff" stroke="white" stroke-width="2" r="6"/></g>
+</svg>
+<button id="gps">Vis min position</button> <button id="zoom">Zoom ind</button>
+<p id="fix" role="status">Tillad placering for at se din blå prik.</p>
+<small>H er start og slut · Følg den gule linje via A og B · Nord er opad</small>
+<ol></ol>
+<a id="file">Hent GPX</a> <a id="maps" rel="noreferrer">Google Maps ↗</a>
+<p>Google Maps beregner selv vejen via A og B. Den kan afvige fra sporet.</p>
+<small>GPS bruges kun på mobilen, mens kortet er åbent. Hold fanen åben på turen. Følg lokal skiltning. Kortdata © OpenStreetMap-bidragydere · ODbL 1.0 · openstreetmap.org/copyright</small>
+</main>
+<script src="map.js"></script>
+</html>
