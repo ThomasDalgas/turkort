@@ -89,7 +89,6 @@ async function start() {
     display({});
   };
   function hide() {
-    $('#warning').hidden=true;
     position=null;
     dot.setAttribute('visibility','hidden');
     view();
@@ -98,6 +97,7 @@ async function start() {
     if(watch!==null) navigator.geolocation.clearWatch(watch);
     watch=null;
     meter.pause();
+    document.querySelector("#warning").hidden=true;
     button.textContent='Vis min position';
     hide();
     fix.textContent='GPS er slået fra.';
