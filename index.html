@@ -33,10 +33,21 @@ progress{width:100%;height:7px;accent-color:#91edd5;margin:6px 0 12px}
 </svg>
 <button id="gps">Vis min position</button> <button id="zoom">Zoom ind</button>
 <p id="fix" role="status">Tillad placering for at se din blå prik.</p>
+<details style="padding:10px 0;border-block:1px solid #396071;margin:12px 0">
+<summary style="cursor:pointer;color:#91edd5">Gå med låst skærm · lydadvarsel</summary>
+<p>Browseren kan miste GPS, når skærmen låses. Start turen i en navigationsapp inden du går.</p>
+<ol id="pocketSteps">
+<li>Gem GPX-filen, eller del den med din navigationsapp. Den indeholder hele turen, inklusive startpunktet.</li>
+<li>I Footpath kan du importere GPX-filen og vælge Cue Sheet → Start Navigation → Start. Lydnavigation kræver Footpath Elite.</li>
+<li>Tillad GPS, slå lydvejledning til, og tjek lydstyrken. Appen bruger sine egne grænser for afvigelser.</li>
+</ol>
+<button id="shareTrack" style="display:none">Del GPX med app</button> <a id="saveTrack">Gem GPX-fil</a>
+<p id="shareStatus" role="status"></p>
+</details>
 <small>H er start og slut · Følg den gule linje via A og B · Nord er opad</small>
 <p><small>Hold kortet åbent og skærmen tændt. Afstande er omtrentlige. Ved en afstikker vises resten fra sidste punkt på ruten.</small></p>
 <button id="reset">Nulstil tur</button>
-<ol></ol>
+<ol id="directions"></ol>
 <a id="file">Hent GPX</a> <a id="maps" rel="noreferrer">Google Maps ↗</a>
 <p>Google Maps beregner selv vejen via A og B. Den kan afvige fra sporet.</p>
 <small>GPS bruges kun på mobilen, mens kortet er åbent. Hold fanen åben på turen. Følg lokal skiltning. Kortdata © OpenStreetMap-bidragydere · ODbL 1.0 · openstreetmap.org/copyright</small>

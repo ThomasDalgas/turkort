@@ -34,10 +34,26 @@ async function start() {
   for (const text of r.slice(3,7)) {
     const item=document.createElement('li');
     item.textContent=text;
-    $('ol').append(item);
+    $('#directions').append(item);
   }
   $('#file').href=URL.createObjectURL(new Blob([xml],{type:'application/gpx+xml'}));
-  $('#file').download='Tur.gpx';
+  const file=new File([xml],'Tur.gpx',{type:'application/gpx+xml'});
+  for(const link of [$('#file'),$('#saveTrack')]) {
+    link.href=$('#file').href;
+    link.download=file.name;
+  }
+  const share={files:[file]};
+  if(navigator.share && navigator.canShare?.(share)) {
+    const button=$('#shareTrack');
+    button.style.display='inline-block';
+    button.onclick=async()=>{
+      $('#shareStatus').textContent='';
+      try { await navigator.share(share); }
+      catch(e) {
+        if(e.name!=='AbortError') $('#shareStatus').textContent='Gem GPX-filen og åbn den i din navigationsapp.';
+      }
+    };
+  }
   $('#maps').href='https://www.google.com/maps/dir/?'+new URLSearchParams({api:1,travelmode:'walking',destination:via[0].join(','),waypoints:via.slice(1).join('|')});
   // Match the source diagrams' local equirectangular projection.
   const xs=pts.map(p=>p[1]*63100), ys=pts.map(p=>p[0]*111320);
